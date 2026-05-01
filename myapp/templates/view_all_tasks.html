@@ -1,0 +1,27 @@
+<h1>All Tasks</h1>
+
+<form method="GET" action="{% url 'filter_tasks' %}">
+    <label for="priority">Filter by Priority:</label>
+    <select name="priority" id="priority">
+        <option value="">All</option>
+        <option value="High" {% if selected_priority == "High" %}selected{% endif %}>High</option>
+        <option value="Medium" {% if selected_priority == "Medium" %}selected{% endif %}>Medium</option>
+        <option value="Low" {% if selected_priority == "Low" %}selected{% endif %}>Low</option>
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<ul>
+    {% for task in tasks %}
+        <li>
+            <strong>{{ task.title }}</strong> ({{ task.priority }} - {{ task.status }})
+            <p>{{ task.description }}</p>
+            <a href="{% url 'edit_task' task.id %}">Edit</a>
+            <a href="{% url 'delete_task' task.id %}">Delete</a>
+        </li>
+    {% empty %}
+        <li>No tasks available.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'add_task' %}">Add New Task</a>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+  
+</head>
+<body>
+    <h1>Task List</h1>
+    
+    <a href="{% url 'add_task' %}">Add Task</a>
+
+    <h2>Filter Tasks by Priority</h2>
+    <form method="GET" action="{% url 'filter_tasks' %}">
+        <select name="priority">
+            <option value="">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    <h2>All Tasks</h2>
+    <ul>
+        {% for task in tasks %}
+            <li>
+                <strong>{{ task.title }}</strong><br>
+                <em>Priority: {{ task.priority }}</em><br>
+                <em>Status: {{ task.status }}</em><br>
+                <p>{{ task.description }}</p>
+                <a href="{% url 'edit_task' task.id %}">Edit</a>
+                <a href="{% url 'delete_task' task.id %}">Delete</a>
+            </li>
+            <hr>
+        {% empty %}
+            <li>No tasks available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
